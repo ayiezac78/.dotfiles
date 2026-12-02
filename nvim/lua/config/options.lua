@@ -90,9 +90,9 @@ local function statusline()
 		git = table.concat({
 			"%#Title#  ",
 			" " .. branch .. " ",
-			"%#DiffAdd#",
+			"%#DiffAdd# ",
 			git_status.added and ("+" .. git_status.added .. " ") or "",
-			"%#DiffChange#",
+			"%#DiffChange# ",
 			git_status.changed and ("~" .. git_status.changed .. " ") or "",
 			"%#DiffDelete#",
 			git_status.removed and ("-" .. git_status.removed .. " ") or "",

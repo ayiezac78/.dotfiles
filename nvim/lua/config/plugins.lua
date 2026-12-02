@@ -13,6 +13,8 @@ vim.pack.add({
 	"https://github.com/echasnovski/mini.nvim",
 	"https://github.com/sphamba/smear-cursor.nvim",
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
+	{ src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
+	"https://github.com/nvim-tree/nvim-web-devicons",
 	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 }, { load = true, confirm = false })
 
@@ -20,6 +22,16 @@ require("rose-pine").setup()
 vim.cmd.colorscheme("rose-pine")
 
 require("render-markdown").setup({})
+
+require("mini.tabline").setup({
+	show_icons = true,
+	tabpage_section = "left",
+	format = nil,
+})
+
+require("nvim-web-devicons").setup({
+	default = true,
+})
 
 require("oil").setup({
 	default_file_explorer = true,

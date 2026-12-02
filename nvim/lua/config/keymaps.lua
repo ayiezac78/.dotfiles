@@ -22,9 +22,21 @@ map("n", "<leader>sx", "<cmd>close<CR>", { desc = "Close split" })
 map("n", "<leader>se", "<C-w>=", { desc = "Equalize splits" })
 
 -- Buffers
-map("n", "<S-l>", "<cmd>bnext<CR>", { desc = "Next buffer" })
-map("n", "<S-h>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
+map("n", "<Tab>", "<cmd>bnext<CR>", { desc = "Next buffer" })
+map("n", "<S-Tab>", "<cmd>bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<leader>bd", "<cmd>bdelete<CR>", { desc = "Delete buffer" })
+-- Close all buffers except the current one
+vim.keymap.set("n", "<leader>ba", function()
+	local current = vim.api.nvim_get_current_buf()
+
+	for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+		if buf ~= current and vim.api.nvim_buf_is_valid(buf) then
+			vim.api.nvim_buf_delete(buf, { force = false })
+		end
+	end
+end, {
+	desc = "Close all other buffers",
+})
 
 -- Search / navigation
 map("n", "n", "nzzzv", opts)
