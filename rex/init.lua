@@ -28,14 +28,15 @@ local function then_normal(key, action, args)
 end
 
 -- Keys that enter a mode (zellij shared_except "<mode>" "locked", config.kdl:217-237).
+-- Alt instead of zellij's Ctrl keys, which Neovim needs (completion, jump list, window moves).
 local mode_keys = {
-  { key = "ctrl+p", mode = "pane" },
-  { key = "ctrl+n", mode = "resize" },
-  { key = "ctrl+s", mode = "scroll" },
-  { key = "ctrl+o", mode = "session" },
-  { key = "ctrl+t", mode = "tab" },
-  { key = "ctrl+h", mode = "move" },
-  { key = "ctrl+b", mode = "tmux" },
+  { key = "alt+p", mode = "pane" },
+  { key = "alt+r", mode = "resize" },
+  { key = "alt+s", mode = "scroll" },
+  { key = "alt+e", mode = "session" },
+  { key = "alt+t", mode = "tab" },
+  { key = "alt+m", mode = "move" },
+  { key = "alt+b", mode = "tmux" },
 }
 
 -- Keys that act in every mode but locked (zellij shared_except "locked", config.kdl:196-213).
@@ -74,9 +75,7 @@ for _, m in ipairs(mode_keys) do
   end
   for _, other in ipairs(mode_keys) do
     if other.mode == mode then
-      if mode ~= "tmux" then -- tmux/ctrl+b sends ctrl+b instead, below
-        rex.bind(mode .. "/" .. other.key, "client.mode.exit_all")
-      end
+      rex.bind(mode .. "/" .. other.key, "client.mode.exit_all")
     else
       rex.bind(mode .. "/" .. other.key, "switch_mode", { name = other.mode })
     end
@@ -139,7 +138,6 @@ rex.bind("scroll/]", "client.prompt.next")
 
 -- tmux
 rex.bind("tmux/[", "switch_mode", { name = "scroll" })
-then_normal("tmux/ctrl+b", "pane.send_key", { key = "ctrl+b" })
 then_normal("tmux/shift+'", "pane.split", { direction = "down" })
 then_normal("tmux/shift+5", "pane.split", { direction = "right" })
 then_normal("tmux/z", "pane.zoom")
