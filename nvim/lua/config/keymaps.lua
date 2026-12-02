@@ -70,3 +70,95 @@ map("n", "<leader>dl", vim.diagnostic.setloclist, { desc = "Diagnostics list" })
 map("i", "<C-Space>", function()
 	vim.lsp.completion.get()
 end, { desc = "Trigger LSP completion" })
+
+-- Git (gitsigns): buffer-local keys from the gitsigns README, applied by its
+-- on_attach in plugins.lua, so they exist only in git-tracked buffers.
+-- ]c/[c fall back to Neovim's own ]c/[c in diff windows; <leader>h* and
+-- <leader>t* are unused elsewhere and avoid Rex's alt+* and ctrl+g keys.
+local function gitsigns_on_attach(bufnr)
+	local gitsigns = require("gitsigns")
+
+	local function bmap(mode, lhs, rhs, desc)
+		map(mode, lhs, rhs, { buffer = bufnr, desc = desc })
+	end
+
+	-- Navigation
+	bmap("n", "]c", function()
+		if vim.wo.diff then
+			vim.cmd.normal({ "]c", bang = true })
+		else
+			gitsigns.nav_hunk("next")
+		end
+	end, "Next hunk")
+	bmap("n", "[c", function()
+		if vim.wo.diff then
+			vim.cmd.normal({ "[c", bang = true })
+		else
+			gitsigns.nav_hunk("prev")
+		end
+	end, "Previous hunk")
+	bmap("n", "]C", function()
+		gitsigns.nav_hunk("last")
+	end, "Last hunk")
+	bmap("n", "[C", function()
+		gitsigns.nav_hunk("first")
+	end, "First hunk")
+
+	-- Actions
+	bmap("n", "<leader>hs", gitsigns.stage_hunk, "Stage/unstage hunk")
+	bmap("n", "<leader>hr", gitsigns.reset_hunk, "Reset hunk")
+	bmap("v", "<leader>hs", function()
+		gitsigns.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+	end, "Stage/unstage selected lines")
+	bmap("v", "<leader>hr", function()
+		gitsigns.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+	end, "Reset selected lines")
+	bmap("n", "<leader>hS", gitsigns.stage_buffer, "Stage buffer")
+	bmap("n", "<leader>hR", gitsigns.reset_buffer, "Reset buffer")
+	bmap("n", "<leader>hp", gitsigns.preview_hunk, "Preview hunk (popup)")
+	bmap("n", "<leader>hi", gitsigns.preview_hunk_inline, "Preview hunk inline")
+	bmap("n", "<leader>hb", function()
+		gitsigns.blame_line({ full = true })
+	end, "Blame line")
+	bmap("n", "<leader>hd", gitsigns.diffthis, "Diff against index")
+	bmap("n", "<leader>hD", function()
+		gitsigns.diffthis("~")
+	end, "Diff against last commit")
+	bmap("n", "<leader>hq", gitsigns.setqflist, "Buffer hunks to quickfix")
+	bmap("n", "<leader>hQ", function()
+		gitsigns.setqflist("all")
+	end, "All repo hunks to quickfix")
+
+	-- Toggles
+	bmap("n", "<leader>tb", gitsigns.toggle_current_line_blame, "Toggle inline blame")
+	bmap("n", "<leader>tw", gitsigns.toggle_word_diff, "Toggle word diff")
+
+	-- Text object: dih / yih / vih act on the hunk under the cursor.
+	bmap({ "o", "x" }, "ih", gitsigns.select_hunk, "Inner hunk")
+end
+
+-- Git (diffview-plus): repo-wide diffs, file history, and the 3-way merge tool.
+-- <leader>g* is unused elsewhere and avoids Rex's alt+* and ctrl+g keys.
+map("n", "<leader>gd", "<cmd>DiffviewToggle<CR>", { desc = "Toggle diff view (changes / merge conflicts)" })
+map("n", "<leader>gh", "<cmd>DiffviewFileHistory %<CR>", { desc = "File history (current file)" })
+map("x", "<leader>gh", ":DiffviewFileHistory<CR>", { desc = "History of selected lines" })
+map("n", "<leader>gH", "<cmd>DiffviewFileHistory<CR>", { desc = "Repo history" })
+
+-- Overrides for diffview's own buffer-local keys (passed to its setup in plugins.lua).
+-- Its merge layouts (diff1/diff3/diff4) map <leader>ca ("choose all versions"),
+-- which would shadow LSP code action; move that to <leader>cv. All other
+-- defaults stay (]x/[x, <leader>co/ct/cb, <leader>cso/cst/csb, dx, g?).
+local choose_all = {
+	{ "n", "<leader>ca", false },
+	{
+		"n",
+		"<leader>cv",
+		function()
+			require("diffview.actions").conflict_choose("all")()
+		end,
+		{ desc = "Choose all versions of a conflict" },
+	},
+}
+local diffview_keymaps = { diff1 = choose_all, diff3 = choose_all, diff4 = choose_all }
+
+return { gitsigns_on_attach = gitsigns_on_attach, diffview_keymaps = diffview_keymaps }

@@ -49,6 +49,7 @@ lua/config/
   autocmds.lua           -- yank highlight, cursor restore, trim whitespace, etc.
   lint.lua               -- nvim-lint (eslint_d) config
 after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
+.luarc.json              -- lua-language-server settings for editing this config in any editor
 ```
 
 ## Plugins
@@ -59,15 +60,16 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Parser installation |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) + plenary | Fuzzy finder |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File explorer (edit the filesystem like a buffer) |
-| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs in the gutter + statusline info |
+| [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs in the gutter, statusline info, hunk staging / preview / diff |
+| [diffview-plus.nvim](https://github.com/dlyongemallo/diffview-plus.nvim) | Repo-wide diffs, file history, 3-way merge-conflict tool (maintained fork of diffview.nvim) |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting |
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Linting (`eslint_d` on save / leaving insert mode) |
 | [mini.nvim](https://github.com/echasnovski/mini.nvim) | `mini.pairs`, `mini.surround` |
-| [mini.tabline](https://github.com/nvim-mini/mini.tabline) | Buffer tabline with icons |
+| [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabline (no close icons, no italics) |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons |
 | [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Rendered Markdown in the buffer |
 | [smear-cursor.nvim](https://github.com/sphamba/smear-cursor.nvim) | Cursor animation |
-| [rose-pine](https://github.com/rose-pine/neovim) | Colorscheme |
+| [catppuccin](https://github.com/catppuccin/nvim) | Colorscheme |
 
 ## Commands
 
@@ -120,8 +122,7 @@ Leader is **`<Space>`**.
 
 | Keys | Mode | Action |
 | --- | --- | --- |
-| `<Tab>` | n | Next buffer |
-| `<S-Tab>` | n | Previous buffer |
+| `]b` / `[b` | n | Next / previous buffer (Neovim default) |
 | `<leader>bd` | n | Delete buffer |
 | `<leader>ba` | n | Close all other buffers |
 
@@ -150,7 +151,8 @@ Leader is **`<Space>`**.
 | `gd` | n | Go to definition |
 | `gD` | n | Go to declaration |
 | `grr` | n | List references (Neovim default) |
-| `gi` | n | Go to implementation |
+| `gri` | n | Go to implementation (Neovim default) |
+| `grt` | n | Go to type definition (Neovim default) |
 | `K` | n | Hover documentation |
 | `<leader>ca` | n | Code action |
 | `<leader>rn` | n | Rename symbol |
@@ -163,6 +165,53 @@ Leader is **`<Space>`**.
 | `<leader>dd` | n | Show diagnostics for current line |
 | `<leader>dl` | n | Send diagnostics to location list |
 | `]d` / `[d` | n | Next / previous diagnostic (Neovim default) |
+
+## Git hunks (gitsigns)
+
+From the [gitsigns README](https://github.com/lewis6991/gitsigns.nvim#-keymaps). Buffer-local: they exist only in git-tracked files. `<leader>h*` / `<leader>t*` avoid Rex's `alt+*` and `ctrl+g` bindings.
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `]c` / `[c` | n | Next / previous hunk (Neovim's own `]c` / `[c` inside a diff view) |
+| `]C` / `[C` | n | Last / first hunk |
+| `<leader>hs` | n, v | Stage / unstage hunk (selected lines in visual mode) |
+| `<leader>hr` | n, v | Reset hunk (selected lines in visual mode) |
+| `<leader>hS` / `<leader>hR` | n | Stage / reset the whole file |
+| `<leader>hp` | n | Preview hunk in a popup |
+| `<leader>hi` | n | Preview hunk inline |
+| `<leader>hb` | n | Full blame for the current line |
+| `<leader>hd` | n | Diff against the index (staged version) |
+| `<leader>hD` | n | Diff against the last commit |
+| `<leader>hq` / `<leader>hQ` | n | This file's / all repo hunks to quickfix |
+| `<leader>tb` | n | Toggle inline blame |
+| `<leader>tw` | n | Toggle word diff |
+| `ih` | o, x | Hunk text object, e.g. `dih`, `yih`, `vih` |
+
+## Git diffs, history & merge conflicts (diffview-plus)
+
+| Keys | Mode | Action |
+| --- | --- | --- |
+| `<leader>gd` | n | Toggle diff view of all changes (`:DiffviewToggle`; lists conflicted files during a merge) |
+| `<leader>gh` | n | History of the current file |
+| `<leader>gh` | v | History of the selected lines |
+| `<leader>gH` | n | History of the whole repo |
+
+Inside diffview (its own keys, active only in its tab):
+
+| Keys | Action |
+| --- | --- |
+| `<Tab>` / `<S-Tab>` | Next / previous file |
+| `<leader>e` / `<leader>b` | Focus / toggle the file panel |
+| `-` or `s` (file panel) | Stage / unstage file |
+| `]x` / `[x` | Next / previous conflict |
+| `<leader>co` / `<leader>ct` / `<leader>cb` | Take ours / theirs / base for this conflict |
+| `<leader>cv` | Take all versions (remapped from `<leader>ca` so code action keeps working) |
+| `<leader>cO` / `<leader>cT` / `<leader>cB` / `<leader>cA` | Same, for every conflict in the file |
+| `<leader>cso` / `<leader>cst` / `<leader>csb` | Replace the whole merged file with ours / theirs / base |
+| `dx` | Delete the conflict region |
+| `g?` | Show all diffview keys |
+
+**Resolving a merge conflict:** `<leader>gd` → pick a conflicted file → `]x` to each conflict → `<leader>co` / `<leader>ct` / `<leader>cv` → `:w` → stage it with `-` in the file panel → `<leader>gd` to close.
 
 ## Completion (native)
 

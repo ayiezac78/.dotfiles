@@ -8,12 +8,13 @@ vim.pack.add({
 	"https://github.com/nvim-telescope/telescope.nvim",
 	"https://github.com/stevearc/oil.nvim",
 	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/dlyongemallo/diffview-plus.nvim",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/echasnovski/mini.nvim",
 	"https://github.com/sphamba/smear-cursor.nvim",
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
-	{ src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
+	-- { src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/akinsho/bufferline.nvim",
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
@@ -67,7 +68,12 @@ require("gitsigns").setup({
 		changedelete = { text = "▎" },
 		untracked = { text = "┆" },
 	},
-	current_line_blame = false,
+	current_line_blame = true,
+	on_attach = require("config.keymaps").gitsigns_on_attach,
+})
+
+require("diffview").setup({
+	keymaps = require("config.keymaps").diffview_keymaps,
 })
 
 require("telescope").setup({
