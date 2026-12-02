@@ -1,0 +1,246 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "context_servers": {
+    "mcp-server-playwright": {
+      "enabled": true,
+      "remote": false,
+      "settings": {}
+    }
+  },
+  "icon_theme": "Catppuccin Mocha",
+  "format_on_save": "on",
+  "on_new_window": "empty_tab",
+  "go_to_definition_scroll_strategy": "center",
+  "completion_menu_item_kind": "symbol",
+  "diff_view_style": "split",
+  "outline_panel": {
+    "dock": "left",
+    "default_width": 300,
+    "indent_guides": {
+      "show": "never",
+    },
+  },
+  "file_finder": {
+    "modal_max_width": "large",
+  },
+  "collaboration_panel": {
+    "dock": "left",
+  },
+  "git_panel": {
+    "dock": "left",
+  },
+  "session": {
+    "trust_all_worktrees": true,
+  },
+  "restore_on_startup": "last_session",
+  "disable_ai": true,
+  "colorize_brackets": true,
+  "use_system_window_tabs": true,
+  "rounded_selection": true,
+  "lsp_document_colors": "inlay",
+  "inline_code_actions": false,
+  "minimap": {
+    "show": "never",
+  },
+  "title_bar": {
+    // "show_user_picture": false,
+    // "show_user_menu": false,
+    "show_onboarding_banner": false,
+    "show_project_items": false,
+    "show_branch_name": false,
+  },
+  "search": {
+    "button": false,
+    "case_sensitive": true,
+    "center_on_match": true,
+  },
+  "project_panel": {
+    // "hide_hidden": true,
+    "hide_gitignore": true,
+    "auto_reveal_entries": true,
+    "diagnostic_badges": true,
+    "starts_open": false,
+    "sticky_scroll": false,
+    "dock": "right",
+    "hide_root": true,
+    "auto_fold_dirs": false,
+    "scrollbar": {
+      "horizontal_scroll": false,
+      "show": "never",
+    },
+    "default_width": 300,
+    "indent_guides": {
+      "show": "never",
+    },
+  },
+  "sticky_scroll": {
+    "enabled": true,
+  },
+  "terminal": {
+    "keep_selection_on_copy": false,
+    "toolbar": {
+      "breadcrumbs": false,
+    },
+  },
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": false,
+    "selections_menu": false,
+  },
+  "ui_font_family": "Martian Mono",
+  "buffer_font_family": "Martian Mono",
+  "buffer_line_height": {
+    "custom": 2,
+  },
+  "agent_buffer_font_size": 20,
+  "agent_ui_font_size": 20,
+  "show_edit_predictions": false,
+  "hide_mouse": "on_typing_and_action",
+  "inlay_hints": {
+    "enabled": false,
+    "show_other_hints": true,
+  },
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {
+        "token_type": "rustowlDefinitelyLive",
+        "underline": "#52d65b",
+      },
+      {
+        "token_type": "rustowlMaybeInitialized",
+        "underline": "#52d65b",
+      },
+      {
+        "token_type": "rustowlImmutableBorrow",
+        "underline": "#647cf3",
+      },
+      {
+        "token_type": "rustowlMutableBorrow",
+        "underline": "#d65bd1",
+      },
+      {
+        "token_type": "rustowlMoveOrCall",
+        "underline": "#d69852",
+      },
+      {
+        "token_type": "rustowlOutlive",
+        "underline": "#d65252",
+      },
+    ],
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry",
+    },
+  },
+  "vim_mode": true,
+  "ui_font_size": 10,
+  "buffer_font_size": 9,
+  "cursor_animation": {
+    "enabled": true,
+  },
+  "theme": "Catppuccin Mocha",
+  "telemetry": {
+    "metrics": false,
+    "diagnostics": false,
+  },
+  "cursor_blink": false,
+  "relative_line_numbers": "enabled",
+  "tab_bar": {
+    "show": false,
+    "show_pinned_tabs_in_separate_row": true,
+  },
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware",
+  },
+  "tabs": {
+    "show_diagnostics": "all",
+    "file_icons": true,
+    "git_status": true,
+  },
+  "preview_tabs": {
+    "enable_keep_preview_on_code_navigation": false,
+    "enable_preview_from_project_panel": true,
+    "enable_preview_from_file_finder": false,
+    "enable_preview_from_multibuffer": false,
+    "enable_preview_multibuffer_from_code_navigation": false,
+  },
+  "git": {
+    "git_gutter": "tracked_files",
+    "inline_blame": {
+      "enabled": true,
+      "location": "inline",
+    },
+  },
+  "status_bar": {
+    "active_language_button": false,
+    "cursor_position_button": false,
+    "experimental.show": true,
+  },
+  "vim": {
+    "use_system_clipboard": "never",
+  },
+  "languages": {
+    "Rust": {
+      "language_servers": ["rust-analyzer", "rustowl"],
+      "semantic_tokens": "combined",
+    },
+    "LaTeX": {
+      "soft_wrap": "prefer_line",
+    },
+    "Python": {
+      "language_servers": ["ty", "ruff"],
+    },
+    "JavaScript": {
+      "language_servers": ["oxlint", "oxfmt", "!eslint"],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+    },
+    "TypeScript": {
+      "language_servers": ["oxlint", "oxfmt", "!eslint", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+    },
+    "TSX": {
+      "language_servers": ["oxlint", "oxfmt", "!eslint", "..."],
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "format_on_save": "on",
+      "code_actions_on_format": { "source.fixAll.oxc": true },
+    },
+  },
+  "completion_menu_scrollbar": "auto",
+  "scrollbar": {
+    "show": "never",
+  },
+  "gutter": {
+    "min_line_number_digits": 0,
+    "folds": false,
+    "runnables": false,
+  },
+  "multi_cursor_modifier": "cmd_or_ctrl",
+  "selection_highlight": false,
+  "drag_and_drop_selection": {
+    "enabled": false,
+  },
+  "seed_search_query_from_cursor": "never",
+  "current_line_highlight": "none",
+  "show_whitespaces": "none",
+  "tab_size": 2,
+  "auto_indent": "none",
+  "extend_comment_on_newline": false,
+  "horizontal_scroll_margin": 1,
+  "vertical_scroll_margin": 1,
+  "when_closing_with_no_tabs": "keep_window_open",
+  "close_on_file_delete": true,
+  "restore_on_file_reopen": false,
+}

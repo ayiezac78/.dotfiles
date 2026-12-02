@@ -1,0 +1,65 @@
+-- Neovim 0.12+ built-in package manager.
+-- vim.pack.add() installs plugins on first launch and makes them available.
+vim.pack.add({
+	"https://github.com/neovim/nvim-lspconfig",
+	"https://github.com/nvim-treesitter/nvim-treesitter",
+	"https://github.com/neovim-treesitter/treesitter-parser-registry",
+	"https://github.com/nvim-lua/plenary.nvim",
+	"https://github.com/nvim-telescope/telescope.nvim",
+	"https://github.com/stevearc/oil.nvim",
+	"https://github.com/lewis6991/gitsigns.nvim",
+	"https://github.com/stevearc/conform.nvim",
+	"https://github.com/mfussenegger/nvim-lint",
+	"https://github.com/echasnovski/mini.nvim",
+	"https://github.com/sphamba/smear-cursor.nvim",
+	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
+	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+}, { load = true, confirm = false })
+
+require("rose-pine").setup()
+vim.cmd.colorscheme("rose-pine")
+
+require("render-markdown").setup({})
+
+require("oil").setup({
+	default_file_explorer = true,
+	columns = { "icon" },
+	view_options = { show_hidden = true },
+	float = { padding = 2, max_width = 100, max_height = 30 },
+	keymaps = {
+		["<C-h>"] = false,
+		["<C-l>"] = false,
+	},
+})
+
+require("gitsigns").setup({
+	signs = {
+		add = { text = "▎" },
+		change = { text = "▎" },
+		delete = { text = "▁" },
+		topdelete = { text = "▔" },
+		changedelete = { text = "▎" },
+		untracked = { text = "┆" },
+	},
+	current_line_blame = false,
+})
+
+require("telescope").setup({
+	defaults = {
+		prompt_prefix = "  ",
+		selection_caret = "  ",
+		path_display = { "smart" },
+		sorting_strategy = "ascending",
+		layout_config = {
+			horizontal = { prompt_position = "top", preview_width = 0.55 },
+			width = 0.88,
+			height = 0.82,
+		},
+		border = true,
+		preview = { treesitter = true },
+	},
+})
+
+-- Small editing helpers.
+require("mini.pairs").setup()
+require("mini.surround").setup()
