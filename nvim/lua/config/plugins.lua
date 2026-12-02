@@ -15,19 +15,33 @@ vim.pack.add({
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	{ src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
 	"https://github.com/nvim-tree/nvim-web-devicons",
-	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+	"https://github.com/akinsho/bufferline.nvim",
+	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
+	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 }, { load = true, confirm = false })
 
-require("rose-pine").setup()
-vim.cmd.colorscheme("rose-pine")
+-- require("rose-pine").setup()
+-- vim.cmd.colorscheme("rose-pine")
+
+-- require("catppuccin").setup({})
+vim.cmd.colorscheme("catppuccin-nvim")
 
 require("render-markdown").setup({})
 
-require("mini.tabline").setup({
-	show_icons = true,
-	tabpage_section = "left",
-	format = nil,
+local bufferline = require("bufferline")
+bufferline.setup({
+	options = {
+		style_preset = bufferline.style_preset.no_italic,
+		show_buffer_close_icons = false,
+		show_close_icon = false,
+	},
 })
+
+-- require("mini.tabline").setup({
+-- 	show_icons = true,
+-- 	tabpage_section = "left",
+-- 	format = nil,
+-- })
 
 require("nvim-web-devicons").setup({
 	default = true,

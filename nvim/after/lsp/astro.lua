@@ -29,7 +29,7 @@ return {
 
 		-- initialize params are built from init_options before before_init runs,
 		-- so mutate the table they reference instead of replacing it.
-		local opts = params.initializationOptions or {}
+		local opts = (params.initializationOptions or {}) --[[@as table<string, any>]]
 		opts.typescript = opts.typescript or {}
 		opts.typescript.tsdk = tsdk
 		params.initializationOptions = opts
