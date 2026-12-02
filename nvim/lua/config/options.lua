@@ -17,7 +17,7 @@ opt.laststatus = 3
 opt.showmode = false
 opt.cmdheight = 1
 opt.pumheight = 10
-opt.wrap = false
+opt.wrap = true
 opt.scrolloff = 8
 opt.sidescrolloff = 8
 opt.fillchars = { eob = " " }
