@@ -16,7 +16,8 @@ vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
 		local ft = vim.bo.filetype
 		local linters = require("lint").linters_by_ft[ft]
 		if linters and #linters > 0 then
-			require("lint").try_lint()
+			-- Stay quiet when eslint_d is missing or the project has no ESLint config.
+			require("lint").try_lint(nil, { ignore_errors = true })
 		end
 	end,
 })

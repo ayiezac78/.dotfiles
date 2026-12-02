@@ -24,7 +24,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 vim.lsp.enable({
 	"lua_ls",
-	"pyright",
+	"pyrefly",
 	"ruff",
 	"vtsls",
 	"vue_ls",
