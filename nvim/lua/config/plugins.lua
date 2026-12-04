@@ -27,7 +27,13 @@ vim.pack.add({
 -- require("catppuccin").setup({})
 vim.cmd.colorscheme("catppuccin-nvim")
 
-require("render-markdown").setup({})
+require("render-markdown").setup({
+	html = {
+		comment = {
+			conceal = false,
+		},
+	},
+})
 
 local bufferline = require("bufferline")
 bufferline.setup({
