@@ -17,6 +17,9 @@ vim.pack.add({
 	-- { src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/akinsho/bufferline.nvim",
+	"https://github.com/folke/which-key.nvim",
+	-- Tagged release so blink downloads its prebuilt Rust fuzzy matcher.
+	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 }, { load = true, confirm = false })
@@ -96,6 +99,26 @@ require("telescope").setup({
 		border = true,
 		preview = { treesitter = true },
 	},
+})
+
+local wk = require("which-key")
+wk.setup({ preset = "helix" })
+wk.add({
+	{ "<leader>b", group = "Buffer" },
+	{ "<leader>c", group = "Code" },
+	{ "<leader>d", group = "Diagnostics" },
+	{ "<leader>f", group = "Find" },
+	{ "<leader>g", group = "Git", mode = { "n", "x" } },
+	{ "<leader>h", group = "Git hunks", mode = { "n", "v" } },
+	{ "<leader>s", group = "Splits" },
+	{ "<leader>t", group = "Toggle" },
+})
+
+-- Completion (replaces native vim.lsp.completion); also registers LSP capabilities.
+require("blink.cmp").setup({
+	keymap = { preset = "default" }, -- <C-y> accept, <C-n>/<C-p> select, <C-Space> open
+	completion = { documentation = { auto_show = true } },
+	signature = { enabled = true },
 })
 
 -- Small editing helpers.

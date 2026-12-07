@@ -54,7 +54,6 @@ opt.splitbelow = true
 opt.splitright = true
 opt.equalalways = true
 opt.completeopt = { "menuone", "noselect", "popup" }
-opt.autocomplete = true
 opt.shortmess:append("c")
 
 -- statusline
