@@ -1,15 +1,16 @@
 # Neovim Config
 
-A small Neovim setup built on native features: the built-in package manager (`vim.pack`), the built-in LSP client with native completion, and Tree-sitter. No plugin manager or completion plugin needed.
+A small Neovim setup built on native features: the built-in package manager (`vim.pack`), the built-in LSP client, and Tree-sitter. No plugin manager needed; completion comes from blink.cmp.
 
 ## Requirements
 
-- **Neovim 0.12+** (uses `vim.pack`, `:restart`, `vim.v.startreason`, and `opt.autocomplete`)
+- **Neovim 0.12+** (uses `vim.pack`, `:restart`, and `vim.v.startreason`)
 - `git` (for installing plugins)
 - A [Nerd Font](https://www.nerdfonts.com/) (for icons)
 - `ripgrep` (for Telescope live grep)
 - A C compiler and `tree-sitter` CLI (for building parsers)
 - `npm` (some LSP configs look up global packages)
+- `lazygit` (optional, for `<leader>gg`)
 
 Language servers and formatters are **not** installed automatically. Install the ones you need and make sure they're on your `$PATH`:
 
@@ -42,7 +43,7 @@ lua/config/
   options.lua            -- editor options, leader key, custom statusline
   keymaps.lua            -- all global keymaps
   plugins.lua            -- vim.pack plugin list + plugin setup
-  lsp.lua                -- enabled servers, native completion, inlay hints
+  lsp.lua                -- enabled servers, inlay hints
   treesitter.lua         -- parser list, highlighting, folding
   format.lua             -- conform.nvim formatters, format-on-save
   diagnostic.lua         -- diagnostic display and signs
@@ -64,6 +65,8 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 | [diffview-plus.nvim](https://github.com/dlyongemallo/diffview-plus.nvim) | Repo-wide diffs, file history, 3-way merge-conflict tool (maintained fork of diffview.nvim) |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting |
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Linting (`eslint_d` on save / leaving insert mode) |
+| [blink.cmp](https://github.com/saghen/blink.cmp) | Completion menu, docs popup, signature help (pinned to `1.*` for the prebuilt fuzzy matcher) |
+| [which-key.nvim](https://github.com/folke/which-key.nvim) | Popup of available keys after a prefix (`<leader>`, `g`, `z`, `<C-w>`, operators, marks, registers) |
 | [mini.nvim](https://github.com/echasnovski/mini.nvim) | `mini.pairs`, `mini.surround` |
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabline (no close icons, no italics) |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons |
@@ -87,14 +90,15 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 - Cursor returns to its last position when reopening a file
 - `wrap` + `spell` on in `gitcommit` and `markdown` buffers
 - `q` closes `help`, `man`, quickfix, and `checkhealth` windows
-- LSP completion pops up automatically; inlay hints on when supported
+- Completion menu pops up automatically (blink.cmp) with docs and signature help; inlay hints on when supported
+- Files changed by lazygit reload when it closes
 - Tree-sitter folding (all folds open by default)
 
 ---
 
 # Keymap Cheatsheet
 
-Leader is **`<Space>`**.
+Leader is **`<Space>`**. Press a prefix and pause to see what follows (which-key); `:WhichKey` lists every normal-mode key.
 
 ## General
 
@@ -187,7 +191,7 @@ From the [gitsigns README](https://github.com/lewis6991/gitsigns.nvim#-keymaps).
 | `<leader>tw` | n | Toggle word diff |
 | `ih` | o, x | Hunk text object, e.g. `dih`, `yih`, `vih` |
 
-## Git diffs, history & merge conflicts (diffview-plus)
+## Git diffs, history, merge conflicts & lazygit
 
 | Keys | Mode | Action |
 | --- | --- | --- |
@@ -195,6 +199,7 @@ From the [gitsigns README](https://github.com/lewis6991/gitsigns.nvim#-keymaps).
 | `<leader>gh` | n | History of the current file |
 | `<leader>gh` | v | History of the selected lines |
 | `<leader>gH` | n | History of the whole repo |
+| `<leader>gg` | n | Open lazygit in a floating window (`q` to close) |
 
 Inside diffview (its own keys, active only in its tab):
 
@@ -213,14 +218,17 @@ Inside diffview (its own keys, active only in its tab):
 
 **Resolving a merge conflict:** `<leader>gd` → pick a conflicted file → `]x` to each conflict → `<leader>co` / `<leader>ct` / `<leader>cv` → `:w` → stage it with `-` in the file panel → `<leader>gd` to close.
 
-## Completion (native)
+## Completion (blink.cmp)
 
 | Keys | Mode | Action |
 | --- | --- | --- |
-| `<C-Space>` | i | Trigger LSP completion |
+| `<C-Space>` | i | Open menu / toggle docs |
 | `<C-n>` / `<C-p>` | i | Next / previous item |
 | `<C-y>` | i | Accept item |
 | `<C-e>` | i | Close menu |
+| `<C-b>` / `<C-f>` | i | Scroll docs up / down |
+| `<C-k>` | i | Toggle signature help |
+| `<Tab>` / `<S-Tab>` | i | Jump to next / previous snippet placeholder |
 
 ## Oil (inside the explorer)
 
