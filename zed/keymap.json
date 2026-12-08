@@ -1,0 +1,65 @@
+// Zed keymap
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+      "alt-s": "zed::OpenSettingsFile",
+      "alt-k": "zed::OpenKeymapFile",
+      "cmd-\\": "workspace::ActivatePreviousPane",
+      "alt-j": "workspace::ToggleBottomDock",
+    },
+  },
+  {
+    "context": "(VimControl || (!Editor && !Terminal))",
+    "use_key_equivalents": true,
+    "bindings": {
+      "ctrl-w g g": "git_panel::ToggleFocus",
+      "ctrl-w i": "terminal_panel::ToggleFocus",
+      "ctrl-w p": "agent::ToggleFocus",
+      "ctrl-w o": "project_panel::ToggleFocus",
+    },
+  },
+  {
+    "context": "(!Editor && !Terminal)",
+    "bindings": {
+      "l": "menu::SelectPrevious",
+      "k": "menu::SelectNext",
+    },
+  },
+  {
+    "context": "Editor && vim_mode == normal",
+    "bindings": {
+      "'": "vim::RepeatFind",
+      "U": "editor::Redo",
+      "g n": "editor::SelectAllMatches",
+      "space f": "editor::Format",
+      "space i": "editor::OrganizeImports",
+      "space j": "editor::GoToDiagnostic",
+      "space l": "go_to_line::Toggle",
+      "space '": "editor::GoToPreviousDiagnostic",
+      "space p": "command_palette::Toggle",
+      "space ;": "workspace::ToggleRightDock",
+      "space e": "project_panel::ToggleFocus",
+      "space \\": "project_panel::CollapseAllEntries",
+      "space o": "outline::Toggle",
+      "space w": "pane::CloseActiveItem",
+      "space q a": "pane::CloseAllItems",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "cmd-j": "editor::DuplicateLineDown",
+      "cmd-[": "editor::Fold",
+      "cmd-]": "editor::FoldAll",
+    },
+  },
+]

@@ -1,0 +1,23 @@
+require("lint").linters_by_ft = {
+	-- Biome diagnostics are provided by the Biome language server when a
+	-- biome.json/biome.jsonc exists. ESLint is used for projects configured for it.
+	javascript = { "eslint_d" },
+	javascriptreact = { "eslint_d" },
+	typescript = { "eslint_d" },
+	typescriptreact = { "eslint_d" },
+	vue = { "eslint_d" },
+	astro = { "eslint_d" },
+}
+
+local group = vim.api.nvim_create_augroup("UserLint", { clear = true })
+vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
+	group = group,
+	callback = function()
+		local ft = vim.bo.filetype
+		local linters = require("lint").linters_by_ft[ft]
+		if linters and #linters > 0 then
+			-- Stay quiet when eslint_d is missing or the project has no ESLint config.
+			require("lint").try_lint(nil, { ignore_errors = true })
+		end
+	end,
+})
