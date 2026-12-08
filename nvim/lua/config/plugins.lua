@@ -116,7 +116,11 @@ wk.add({
 
 -- Completion (replaces native vim.lsp.completion); also registers LSP capabilities.
 require("blink.cmp").setup({
-	keymap = { preset = "default" }, -- <C-y> accept, <C-n>/<C-p> select, <C-Space> open
+	keymap = {
+		preset = "default", -- <C-y> accept, <C-n>/<C-p> select, <C-Space> open
+		-- Accept with Enter too; falls back to a normal newline (and mini.pairs) when the menu is closed.
+		["<CR>"] = { "accept", "fallback" },
+	},
 	completion = { documentation = { auto_show = true } },
 	signature = { enabled = true },
 })
