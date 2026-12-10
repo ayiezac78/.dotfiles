@@ -127,4 +127,11 @@ require("blink.cmp").setup({
 
 -- Small editing helpers.
 require("mini.pairs").setup()
-require("mini.surround").setup()
+require("mini.surround").setup({
+	mappings = {
+		-- Drop the `n`/`l` (next/previous) variants like `sdn`/`sdl`, so `sd`, `sr`,
+		-- `sf`, `sF`, `sh` fire immediately without overlapping keymaps.
+		suffix_last = "",
+		suffix_next = "",
+	},
+})

@@ -1,59 +1,66 @@
 -- g config
 local g = vim.g
+local o = vim.o
 local opt = vim.opt
 
 -- Leader keys
 g.mapleader = " "
 g.maplocalleader = " "
 
+-- Disable unused remote-plugin providers (all plugins here are Lua)
+g.loaded_python3_provider = 0
+g.loaded_node_provider = 0
+g.loaded_perl_provider = 0
+g.loaded_ruby_provider = 0
+
 -- UI
-opt.number = true
-opt.termguicolors = true
-opt.relativenumber = true
-opt.cursorline = true
-opt.signcolumn = "yes"
-opt.guicursor = "n-v:block,i-c-ci-ve:ver25"
-opt.laststatus = 3
-opt.showmode = false
-opt.cmdheight = 1
-opt.pumheight = 10
-opt.wrap = true
-opt.scrolloff = 8
-opt.sidescrolloff = 8
-opt.fillchars = { eob = " " }
+o.number = true
+o.termguicolors = true
+o.relativenumber = true
+o.cursorline = true
+o.signcolumn = "yes"
+o.guicursor = "n-v:block,i-c-ci-ve:ver25"
+o.laststatus = 3
+o.showmode = false
+o.cmdheight = 1
+o.pumheight = 10
+o.wrap = true
+o.scrolloff = 8
+o.sidescrolloff = 8
+o.fillchars = "eob: "
 
 -- Editing
-opt.expandtab = true
-opt.shiftwidth = 2
-opt.tabstop = 2
-opt.softtabstop = 2
-opt.smartindent = true
-opt.breakindent = true
-opt.formatoptions = "jcroqlnt"
-opt.virtualedit = "block"
+o.expandtab = true
+o.shiftwidth = 2
+o.tabstop = 2
+o.softtabstop = 2
+o.smartindent = true
+o.breakindent = true
+o.formatoptions = "jcroqlnt"
+o.virtualedit = "block"
 
 -- Search
-opt.ignorecase = true
-opt.smartcase = true
-opt.incsearch = true
-opt.hlsearch = true
+o.ignorecase = true
+o.smartcase = true
+o.incsearch = true
+o.hlsearch = true
 
 -- Files / persistence
-opt.undofile = true
-opt.swapfile = false
-opt.backup = false
-opt.writebackup = false
-opt.updatetime = 250
-opt.timeoutlen = 400
-opt.autoread = true
-opt.confirm = true
-opt.hidden = true
+o.undofile = true
+o.swapfile = false
+o.backup = false
+o.writebackup = false
+o.updatetime = 250
+o.timeoutlen = 400
+o.autoread = true
+o.confirm = true
+o.hidden = true
 
 -- Splits / completion
-opt.splitbelow = true
-opt.splitright = true
-opt.equalalways = true
-opt.completeopt = { "menuone", "noselect", "popup" }
+o.splitbelow = true
+o.splitright = true
+o.equalalways = true
+o.completeopt = "menuone,noselect,popup"
 opt.shortmess:append("c")
 
 -- statusline
@@ -125,18 +132,18 @@ end
 _G.UserStatusline = statusline
 vim.o.statusline = "%!v:lua.UserStatusline()"
 
-opt.winborder = "rounded"
-opt.pumblend = 0
-opt.winblend = 0
+o.winborder = "rounded"
+o.pumblend = 0
+o.winblend = 0
 
 -- Clipboard
-opt.clipboard = "unnamedplus"
-opt.mouse = ""
+o.clipboard = "unnamedplus"
+o.mouse = ""
 opt.shortmess:append("I")
 
 -- Folding: Tree-sitter folds are enabled per buffer when available.
-opt.foldlevel = 99
-opt.foldlevelstart = 99
-opt.foldenable = true
+o.foldlevel = 99
+o.foldlevelstart = 99
+o.foldenable = true
 
 vim.o.background = "dark"

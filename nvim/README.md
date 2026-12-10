@@ -67,7 +67,7 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 | [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Linting (`eslint_d` on save / leaving insert mode) |
 | [blink.cmp](https://github.com/saghen/blink.cmp) | Completion menu, docs popup, signature help (pinned to `1.*` for the prebuilt fuzzy matcher) |
 | [which-key.nvim](https://github.com/folke/which-key.nvim) | Popup of available keys after a prefix (`<leader>`, `g`, `z`, `<C-w>`, operators, marks, registers) |
-| [mini.nvim](https://github.com/echasnovski/mini.nvim) | `mini.pairs`, `mini.surround` |
+| [mini.nvim](https://github.com/echasnovski/mini.nvim) | `mini.pairs`, `mini.surround` (without next / previous suffix keys) |
 | [bufferline.nvim](https://github.com/akinsho/bufferline.nvim) | Buffer tabline (no close icons, no italics) |
 | [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) | File icons |
 | [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) | Rendered Markdown in the buffer |
@@ -255,6 +255,8 @@ Inside diffview (its own keys, active only in its tab):
 | `sr{old}{new}` | n | Replace surrounding, e.g. `sr"'` |
 | `sf` / `sF` | n | Find surrounding right / left |
 | `sh` | n | Highlight surrounding |
+
+The next / previous variants (`sdn`, `sdl`, `srn`, …) are disabled (`suffix_next` / `suffix_last` set to `""`), so these keys act immediately with no overlapping-keymap wait.
 
 ## Folds (Tree-sitter)
 

@@ -3,7 +3,7 @@ local group = vim.api.nvim_create_augroup("UserAutocmds", { clear = true })
 vim.api.nvim_create_autocmd("TextYankPost", {
 	group = group,
 	callback = function()
-		vim.highlight.on_yank({ timeout = 140 })
+		vim.hl.hl_op({ timeout = 140 })
 	end,
 	desc = "Briefly highlight yanked text",
 })
