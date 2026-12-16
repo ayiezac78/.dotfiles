@@ -61,6 +61,7 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 | [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) | Parser installation |
 | [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim) + plenary | Fuzzy finder |
 | [oil.nvim](https://github.com/stevearc/oil.nvim) | File explorer (edit the filesystem like a buffer) |
+| [oil-git.nvim](https://github.com/malewicz1337/oil-git.nvim) | Git status colors and symbols in Oil (`+` added, `~` modified, `?` untracked, `!` conflict, `*` directory with changes) |
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs in the gutter, statusline info, hunk staging / preview / diff |
 | [diffview-plus.nvim](https://github.com/dlyongemallo/diffview-plus.nvim) | Repo-wide diffs, file history, 3-way merge-conflict tool (maintained fork of diffview.nvim) |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting |

@@ -1,3 +1,5 @@
+vim.env.GIT_OPTIONAL_LOCKS = "0"
+
 -- Neovim 0.12+ built-in package manager.
 -- vim.pack.add() installs plugins on first launch and makes them available.
 vim.pack.add({
@@ -24,6 +26,8 @@ vim.pack.add({
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 }, { load = true, confirm = false })
+
+require("smear_cursor").setup({})
 
 -- require("rose-pine").setup()
 -- vim.cmd.colorscheme("rose-pine")

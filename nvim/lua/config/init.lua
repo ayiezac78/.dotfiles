@@ -7,8 +7,8 @@ end
 
 require("config.options")
 require("config.keymaps")
-require("config.treesitter")
 require("config.plugins")
+require("config.treesitter")
 require("config.lsp")
 require("config.autocmds")
 require("config.format")
