@@ -15,7 +15,6 @@ vim.pack.add({
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/mfussenegger/nvim-lint",
 	"https://github.com/echasnovski/mini.nvim",
-	"https://github.com/sphamba/smear-cursor.nvim",
 	"https://github.com/MeanderingProgrammer/render-markdown.nvim",
 	-- { src = "https://github.com/nvim-mini/mini.tabline", version = "stable" },
 	"https://github.com/nvim-tree/nvim-web-devicons",
@@ -26,8 +25,6 @@ vim.pack.add({
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
 }, { load = true, confirm = false })
-
-require("smear_cursor").setup({})
 
 -- require("rose-pine").setup()
 -- vim.cmd.colorscheme("rose-pine")
