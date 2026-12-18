@@ -13,12 +13,22 @@ require("lint").linters_by_ft = {
 local group = vim.api.nvim_create_augroup("UserLint", { clear = true })
 vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
 	group = group,
-	callback = function()
+	callback = function(event)
 		local ft = vim.bo.filetype
 		local linters = require("lint").linters_by_ft[ft]
-		if linters and #linters > 0 then
-			-- Stay quiet when eslint_d is missing or the project has no ESLint config.
-			require("lint").try_lint(nil, { ignore_errors = true })
+		if not linters or #linters == 0 then
+			return
 		end
+		-- golangci-lint reads the package from disk and is slow: only run it after a save.
+		if event.event == "InsertLeave" then
+			linters = vim.tbl_filter(function(name)
+				return name ~= "golangcilint"
+			end, linters)
+			if #linters == 0 then
+				return
+			end
+		end
+		-- Stay quiet when eslint_d is missing or the project has no ESLint config.
+		require("lint").try_lint(linters, { ignore_errors = true })
 	end,
 })

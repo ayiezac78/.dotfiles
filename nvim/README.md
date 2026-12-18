@@ -55,7 +55,7 @@ uv venv ~/.local/share/debugpy/venv   # Python (debugpy in its own venv)
 uv pip install --python ~/.local/share/debugpy/venv/bin/python debugpy
 ```
 
-The Python program being debugged runs with `$VIRTUAL_ENV` or the project's `.venv` when one exists. Without the debugpy venv, Python debugging is simply not set up.
+The Python program being debugged runs with `$VIRTUAL_ENV` or the project's `.venv` when one exists. Without the debugpy venv, Python debugging is simply not set up, and `<leader>DT` in a Python file shows a warning instead.
 
 ### Other tools
 
@@ -87,7 +87,7 @@ lua/config/
   format.lua             -- conform.nvim formatters, format-on-save
   diagnostic.lua         -- diagnostic display and signs
   autocmds.lua           -- yank highlight, cursor restore, trim whitespace, etc.
-  lint.lua               -- nvim-lint (eslint_d) config
+  lint.lua               -- nvim-lint (eslint_d, golangci-lint) config
 after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
                             (rust-analyzer.lua is read by rustaceanvim: clippy on save)
 .luarc.json              -- lua-language-server settings for editing this config in any editor
@@ -105,7 +105,7 @@ after/lsp/<server>.lua   -- per-server overrides on top of nvim-lspconfig
 | [gitsigns.nvim](https://github.com/lewis6991/gitsigns.nvim) | Git signs in the gutter, statusline info, hunk staging / preview / diff |
 | [diffview-plus.nvim](https://github.com/dlyongemallo/diffview-plus.nvim) | Repo-wide diffs, file history, 3-way merge-conflict tool (maintained fork of diffview.nvim) |
 | [conform.nvim](https://github.com/stevearc/conform.nvim) | Formatting |
-| [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Linting on save / leaving insert mode (`eslint_d` for JS/TS/Vue/Astro, `golangci-lint` for Go) |
+| [nvim-lint](https://github.com/mfussenegger/nvim-lint) | Linting (`eslint_d` for JS/TS/Vue/Astro on save and on leaving insert mode; `golangci-lint` for Go on save only, since it reads the file from disk) |
 | [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) | Rust: runs rust-analyzer (don't also `vim.lsp.enable` it), runnables, debuggables, macro expansion (pinned to `9.*`) |
 | [crates.nvim](https://github.com/saecki/crates.nvim) | `Cargo.toml`: crate versions, completion, hover, upgrade actions (in-process LSP, `stable` branch) |
 | [nvim-dap](https://github.com/mfussenegger/nvim-dap) | Debugger core |
@@ -222,10 +222,12 @@ Leader is **`<Space>`**. Press a prefix and pause to see what follows (which-key
 | `K` | n | Hover with actions (replaces plain hover) |
 | `<leader>cr` | n | Runnables (run a binary, example, …) |
 | `<leader>cR` | n | Debuggables (start a debug session) |
-| `<leader>ct` | n | Testables (run a test) |
+| `<leader>cu` | n | Testables (run a test) |
 | `<leader>ce` | n | Expand macro under cursor |
 | `<leader>cx` | n | Explain error under cursor |
-| `<leader>co` | n | Open `Cargo.toml` |
+| `<leader>cg` | n | Open `Cargo.toml` |
+
+These keys avoid `<leader>co` / `ct` / `cb` / `cv` / `cO` / `cT` / `cB` / `cA`, which diffview uses for merge conflicts, so conflict resolution works in `.rs` files too.
 
 In `Cargo.toml`, crates.nvim shows the latest versions inline, completes crate names, versions and features, `K` shows crate info, and `<leader>ca` offers upgrade / feature actions.
 
@@ -246,7 +248,7 @@ Works for Rust (codelldb), Go (delve) and Python (debugpy). Set a breakpoint, th
 | `<leader>Dt` | n | Terminate |
 | `<leader>DT` | n | Debug nearest test (Go, Python; Rust opens debuggables) |
 | `<leader>Dv` | n | Toggle debug panel |
-| `<leader>Dw` | n, v | Add watch expression (word under cursor / selection) |
+| `<leader>Dw` | n, v | Add watch expression (word under cursor in normal mode, the selection in visual mode) |
 | `<leader>Dr` | n | Toggle REPL |
 | `<leader>Dh` | n, v | Inspect value under cursor / selection |
 | `<leader>Ds` | n | Scopes (variables) in a float |

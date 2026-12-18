@@ -40,12 +40,18 @@ map("n", "<leader>Dl", dap.run_last, { desc = "Run last" })
 map("n", "<leader>Dr", dap.repl.toggle, { desc = "Toggle REPL" })
 map("n", "<leader>Dt", dap.terminate, { desc = "Terminate" })
 map("n", "<leader>Dv", "<cmd>DapViewToggle<CR>", { desc = "Toggle debug panel" })
-map({ "n", "v" }, "<leader>Dw", "<cmd>DapViewWatch<CR>", { desc = "Watch expression" })
+map("n", "<leader>Dw", "<cmd>DapViewWatch<CR>", { desc = "Watch expression" })
+-- `:` (not <cmd>) so the visual range reaches the command and the selection is watched.
+map("v", "<leader>Dw", ":DapViewWatch<CR>", { desc = "Watch selection" })
 map("n", "<leader>DT", function()
 	local ft = vim.bo.filetype
 	if ft == "go" then
 		require("dap-go").debug_test()
 	elseif ft == "python" then
+		if not dap.adapters.python then
+			vim.notify("debugpy not installed (" .. debugpy_python .. ")", vim.log.levels.WARN)
+			return
+		end
 		require("dap-python").test_method()
 	elseif ft == "rust" then
 		vim.cmd.RustLsp("debuggables")

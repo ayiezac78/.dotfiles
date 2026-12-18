@@ -14,7 +14,8 @@ vim.g.rustaceanvim = function()
 	return { dap = dap }
 end
 
--- Rust-only keys under <leader>c (Code).
+-- Rust-only keys under <leader>c (Code). Avoid co/ct/cb/cv/cO/cT/cB/cA: diffview
+-- maps those buffer-locally for merge-conflict resolution.
 vim.api.nvim_create_autocmd("FileType", {
 	group = vim.api.nvim_create_augroup("UserRust", { clear = true }),
 	pattern = "rust",
@@ -25,10 +26,10 @@ vim.api.nvim_create_autocmd("FileType", {
 		bmap("K", "hover actions", "Hover (with actions)")
 		bmap("<leader>cr", "runnables", "Rust runnables")
 		bmap("<leader>cR", "debuggables", "Rust debuggables")
-		bmap("<leader>ct", "testables", "Rust testables")
+		bmap("<leader>cu", "testables", "Rust testables")
 		bmap("<leader>ce", "expandMacro", "Expand macro")
-		bmap("<leader>cx", "explainError", "Explain error")
-		bmap("<leader>co", "openCargo", "Open Cargo.toml")
+		bmap("<leader>cx", "explainError current", "Explain error under cursor")
+		bmap("<leader>cg", "openCargo", "Open Cargo.toml")
 	end,
 })
 
