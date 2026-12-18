@@ -16,6 +16,8 @@ return {
 		local npm_root = vim.fn.systemlist({ "npm", "root", "-g" })
 		if vim.v.shell_error == 0 and npm_root[1] then
 			table.insert(candidates, npm_root[1] .. "/typescript/lib")
+			-- TS 6 bundled with the global astro-ls; needed while the others are on TS 7.
+			table.insert(candidates, npm_root[1] .. "/@astrojs/language-server/node_modules/typescript/lib")
 		end
 		table.insert(candidates, vim.fs.normalize("~/.bun/install/global/node_modules/typescript/lib"))
 

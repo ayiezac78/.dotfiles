@@ -3,6 +3,8 @@ require("conform").setup({
 		lua = { "stylua" },
 		python = { "ruff_format" },
 		go = { "goimports", "gofmt" },
+		rust = { "rustfmt" },
+		toml = { "taplo" },
 
 		-- Biome is preferred where supported; Prettier is the fallback.
 		javascript = { "biome", "prettier", stop_after_first = true },

@@ -4,7 +4,13 @@ local map = vim.keymap.set
 local opts = { noremap = true, silent = true }
 
 -- General
-map("n", "<Esc>", "<cmd>nohlsearch<CR>", opts)
+-- <Esc> clears search highlight and built-in multicursors (:h multicursor).
+-- Needed because <C-l>, the default "clear cursors" key, is used for window navigation.
+local mc_ns = vim.api.nvim_create_namespace("nvim.multicursor")
+map("n", "<Esc>", function()
+	vim.cmd.nohlsearch()
+	vim.api.nvim_buf_clear_namespace(0, mc_ns, 0, -1)
+end, { desc = "Clear search highlight and multicursors" })
 map("n", "<leader>w", "<cmd>write<CR>", { desc = "Save file" })
 map("n", "<leader>q", "<cmd>quit<CR>", { desc = "Quit window" })
 map("n", "<leader>Q", "<cmd>qa<CR>", { desc = "Quit all" })
@@ -52,6 +58,16 @@ map("n", "<leader>fg", "<cmd>Telescope live_grep<CR>", { desc = "Search project"
 map("n", "<leader>fb", "<cmd>Telescope buffers<CR>", { desc = "Find buffers" })
 map("n", "<leader>fh", "<cmd>Telescope help_tags<CR>", { desc = "Help tags" })
 map("n", "<leader>fr", "<cmd>Telescope oldfiles<CR>", { desc = "Recent files" })
+map({ "n", "x" }, "<leader>fw", "<cmd>Telescope grep_string<CR>", { desc = "Search word under cursor / selection" })
+map("n", "<leader>f/", "<cmd>Telescope current_buffer_fuzzy_find<CR>", { desc = "Search in current file" })
+map("n", "<leader>fs", "<cmd>Telescope lsp_document_symbols<CR>", { desc = "Symbols (file)" })
+map("n", "<leader>fS", "<cmd>Telescope lsp_dynamic_workspace_symbols<CR>", { desc = "Symbols (workspace)" })
+map("n", "<leader>fd", "<cmd>Telescope diagnostics<CR>", { desc = "Diagnostics (all buffers)" })
+
+-- Plugins (vim.pack)
+map("n", "<leader>pu", function()
+	vim.pack.update()
+end, { desc = "Update plugins" })
 
 -- LSP
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to definition" })
@@ -92,10 +108,11 @@ local function gitsigns_on_attach(bufnr)
 			gitsigns.nav_hunk("prev")
 		end
 	end, "Previous hunk")
-	bmap("n", "]C", function()
+	-- Not ]C/[C: those jump between multicursors in Neovim 0.13+.
+	bmap("n", "<leader>hl", function()
 		gitsigns.nav_hunk("last")
 	end, "Last hunk")
-	bmap("n", "[C", function()
+	bmap("n", "<leader>hf", function()
 		gitsigns.nav_hunk("first")
 	end, "First hunk")
 

@@ -7,6 +7,7 @@ require("lint").linters_by_ft = {
 	typescriptreact = { "eslint_d" },
 	vue = { "eslint_d" },
 	astro = { "eslint_d" },
+	go = { "golangcilint" },
 }
 
 local group = vim.api.nvim_create_augroup("UserLint", { clear = true })

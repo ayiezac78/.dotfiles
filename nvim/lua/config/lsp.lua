@@ -24,6 +24,8 @@ vim.lsp.enable({
 	"vue_ls",
 	"astro",
 	"gopls",
+	"taplo",
+	"docker_language_server",
 	"biome",
 	"html",
 	"cssls",

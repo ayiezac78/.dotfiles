@@ -20,6 +20,13 @@ vim.pack.add({
 	"https://github.com/nvim-tree/nvim-web-devicons",
 	"https://github.com/akinsho/bufferline.nvim",
 	"https://github.com/folke/which-key.nvim",
+	-- Rust: rustaceanvim owns rust-analyzer (don't also vim.lsp.enable it).
+	{ src = "https://github.com/mrcjkb/rustaceanvim", version = vim.version.range("9.*") },
+	{ src = "https://github.com/saecki/crates.nvim", version = "stable" },
+	"https://github.com/mfussenegger/nvim-dap",
+	{ src = "https://github.com/igorlfs/nvim-dap-view", version = vim.version.range("1.*") },
+	"https://github.com/leoluz/nvim-dap-go",
+	"https://github.com/mfussenegger/nvim-dap-python",
 	-- Tagged release so blink downloads its prebuilt Rust fuzzy matcher.
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
@@ -70,6 +77,8 @@ require("oil").setup({
 	},
 })
 
+require("oil-git").setup()
+
 require("gitsigns").setup({
 	signs = {
 		add = { text = "▎" },
@@ -108,10 +117,12 @@ wk.setup({ preset = "helix" })
 wk.add({
 	{ "<leader>b", group = "Buffer" },
 	{ "<leader>c", group = "Code" },
+	{ "<leader>D", group = "Debug" },
 	{ "<leader>d", group = "Diagnostics" },
 	{ "<leader>f", group = "Find" },
 	{ "<leader>g", group = "Git", mode = { "n", "x" } },
 	{ "<leader>h", group = "Git hunks", mode = { "n", "v" } },
+	{ "<leader>p", group = "Plugins" },
 	{ "<leader>s", group = "Splits" },
 	{ "<leader>t", group = "Toggle" },
 })
