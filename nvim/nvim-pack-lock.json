@@ -88,6 +88,10 @@
       "src": "https://github.com/mrcjkb/rustaceanvim",
       "version": "9.0.0 - 10.0.0"
     },
+    "rustowl": {
+      "rev": "8c793533a732d1f2b5d0f053f8185270cb1d1151",
+      "src": "https://github.com/cordx56/rustowl"
+    },
     "smear-cursor.nvim": {
       "rev": "f6cb57c342268177f719acc3968b9d8de3ecc969",
       "src": "https://github.com/sphamba/smear-cursor.nvim"

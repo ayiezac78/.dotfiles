@@ -31,6 +31,7 @@ vim.pack.add({
 	{ src = "https://github.com/saghen/blink.cmp", version = vim.version.range("1.*") },
 	-- { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
+	{ src = "https://github.com/cordx56/rustowl" },
 }, { load = true, confirm = false })
 
 -- require("rose-pine").setup()
@@ -55,6 +56,60 @@ bufferline.setup({
 		show_close_icon = false,
 	},
 })
+
+-- rustowl (pcall so a failed clone doesn't abort the rest of this file)
+local rustowl_ok, rustowl = pcall(require, "rustowl")
+if rustowl_ok then
+	rustowl.setup({
+		-- Attach ourselves (below) so a missing binary or a non-Cargo .rs file
+		-- doesn't raise spawn / "Failed to detect root_dir" errors.
+		auto_attach = false,
+		auto_enable = false,
+		idle_time = 500,
+		highlight_styles = {
+			definitely_live = "undercurl",
+			imm_borrow = "undercurl",
+			mut_borrow = "undercurl",
+			move = "undercurl",
+			call = "undercurl",
+		},
+		client = {
+			-- Same rule as the attach guard below (plugin default also accepts .git).
+			root_dir = function()
+				return vim.fs.root(0, "Cargo.toml")
+			end,
+			on_attach = function(_, buffer)
+				-- <leader>cw, not co: diffview owns co/ct/cb/cv/cO/cT/cB/cA.
+				-- No bufnr: rustowl keeps one global on/off state, so a per-buffer
+				-- toggle would flip it off when pressed in a second buffer.
+				vim.keymap.set("n", "<leader>cw", function()
+					rustowl.toggle()
+				end, { buffer = buffer, desc = "Toggle RustOwl" })
+			end,
+		},
+	})
+
+	vim.api.nvim_create_autocmd("FileType", {
+		group = vim.api.nvim_create_augroup("UserRustOwl", { clear = true }),
+		pattern = "rust",
+		callback = function(event)
+			local buf = event.buf
+			local name = vim.api.nvim_buf_get_name(buf)
+			if
+				vim.bo[buf].buftype == ""
+				and name ~= ""
+				and vim.uv.fs_stat(name)
+				and vim.fn.executable("rustowl") == 1
+				and vim.fs.root(buf, "Cargo.toml")
+			then
+				-- start() works on the current buffer (0), which may not be event.buf.
+				vim.api.nvim_buf_call(buf, function()
+					require("rustowl.lsp").start()
+				end)
+			end
+		end,
+	})
+end
 
 -- require("mini.tabline").setup({
 -- 	show_icons = true,
